@@ -1,42 +1,39 @@
-# 二手车残值预测分析工具
+# NIO Used Car Residual Value Analytics
 
-这是一个面向二手车业务数据分析、残值预测、销售/价格预测岗位的练习项目，模拟汽车企业二手车业务中的残值建模和业务分析流程。
+二手车残值预测与定价分析项目，面向汽车行业数据分析、价格策略分析、残值预测、经营分析岗位。
 
-## 对应岗位能力
+这个项目模拟汽车企业官方二手车业务场景：业务团队需要根据车辆品牌、车系、城市、车龄、里程、事故、保养、电池健康度、官方认证、市场参考价等信息，判断一台车合理的残值率、建议价格区间和风险等级。
 
-- 二手车业务数据分析：成交价、残值率、品牌、车龄、里程、事故、保养、配置等维度
-- 机器学习建模：LR、RF、GBDT 三类回归模型
-- 特征工程：类别编码、缺失值处理、标准化、时间/里程/事故/配置等业务特征
-- 模型评估：MAE、RMSE、R²
-- 模型解释：特征重要性、残值驱动因素分析
-- 业务输出：高保值车型识别、低残值风险车识别、定价和周转建议
+## 项目亮点
 
-## 数据字段
+- 使用 Python / Pandas 构建二手车交易分析数据集
+- 基于车龄、里程、事故、电池健康度、官方认证、市场参考价等字段进行特征工程
+- 对比 Linear Regression、Random Forest、GBDT 三类回归模型
+- 使用 MAE、RMSE、R2 评估残值预测效果
+- 通过特征扰动分析解释影响残值的关键因素
+- 使用 Streamlit 搭建业务工具，支持单车估价、风险车辆识别、业务建议输出
 
-固定读取：
+## 业务问题
+
+这个项目回答三个业务问题：
+
+1. 一台二手车现在大概值多少钱？
+2. 哪些因素最影响车辆残值？
+3. 哪些车辆存在低残值、高风险、长库龄问题，需要优先处理？
+
+## 目录结构
 
 ```text
-data/used_car_transactions.xlsx
+used_car_residual_value_project/
+  app.py
+  generate_data.py
+  requirements.txt
+  README.md
+  data/
+    used_car_transactions.xlsx
 ```
 
-核心字段：
-
-- `brand`：品牌
-- `series`：车型系列
-- `city`：城市
-- `energy_type`：能源类型
-- `age_years`：车龄
-- `mileage_km`：里程
-- `accident_count`：事故次数
-- `maintenance_count`：保养次数
-- `owner_count`：车主数
-- `config_level`：配置等级
-- `battery_health`：电池健康度
-- `original_price`：原价
-- `transaction_price`：成交价
-- `residual_rate`：残值率
-
-## 启动方式
+## 运行方式
 
 ```bash
 pip install -r requirements.txt
@@ -44,19 +41,39 @@ python generate_data.py
 streamlit run app.py
 ```
 
+## 字段说明
+
+| 字段 | 含义 |
+|---|---|
+| brand | 品牌 |
+| series | 车系 |
+| city | 成交城市 |
+| energy_type | 能源类型 |
+| age_years | 车龄 |
+| mileage_km | 累计里程 |
+| accident_count | 事故次数 |
+| maintenance_count | 保养次数 |
+| owner_count | 车主数 |
+| config_level | 配置等级 |
+| official_certified | 是否官方认证 |
+| battery_rental | 是否电池租用 |
+| warranty_months | 剩余质保月数 |
+| battery_health | 电池健康度 |
+| days_on_market | 在售天数 |
+| original_price | 新车原价 |
+| market_reference_price | 市场参考价 |
+| transaction_price | 成交价 |
+| residual_rate | 残值率，成交价 / 新车原价 |
+| risk_level | 车辆风险等级 |
+
 ## 面试讲法
 
-这个项目模拟二手车业务中的残值预测场景。项目先构造包含车辆基础信息、使用情况、车况、配置和成交价格的数据集，再使用 Python/Pandas 完成数据整理，并通过 scikit-learn 构建残值率预测模型。
+我做了一个二手车残值预测与定价分析项目，模拟汽车企业官方二手车业务中的收车估价、库存风险识别和定价策略场景。
 
-我在项目中对比了线性回归、随机森林和梯度提升模型，使用 MAE、RMSE 和 R² 评估模型效果，并通过特征扰动方式解释哪些因素更影响残值预测。最终输出品牌残值表现、低残值风险车辆和定价/周转建议。
+数据层面，我构建了包含品牌、车系、城市、能源类型、车龄、里程、事故次数、保养次数、车主数、配置、官方认证、电池租用、剩余质保、电池健康度、在售天数、市场参考价和成交价的数据集，并用成交价除以新车原价得到残值率。
 
-这个项目的重点不是单纯追求模型精度，而是把机器学习结果转化为业务可用结论，帮助二手车业务判断车辆估值、收车定价和库存周转策略。
+建模层面，我使用 Python 和 scikit-learn，对比了线性回归、随机森林和 GBDT 三类回归模型，用 MAE、RMSE、R2 评估模型效果，并通过特征扰动分析解释影响残值预测的关键因素。
 
-## 后续可扩展
+业务落地层面，我把模型做成了一个 Streamlit 工具。业务人员可以输入单台车的车况信息，系统输出预测残值率、建议价格区间、风险等级和定价解释。同时看板还能识别高风险车辆和长库龄车辆，用于支持收车定价、库存周转和销售策略。
 
-- 增加 XGBoost / LightGBM
-- 增加真实二手车平台公开数据
-- 增加销售周期预测
-- 增加价格带分层分析
-- 增加模型监控和定期重训机制
-- 将预测结果导出为业务跟进清单
+这个项目的重点不是把自己包装成算法工程师，而是体现我能把业务问题拆成数据特征、用模型做预测，再把预测结果转成业务可执行建议。
